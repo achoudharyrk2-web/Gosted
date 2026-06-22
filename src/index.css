@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ax-orange: #FF4500;
+    --ax-orange-light: #FF6B35;
+    --ax-orange-glow: rgba(255, 69, 0, 0.4);
+    --ax-red: #DC2626;
+    --ax-red-glow: rgba(220, 38, 38, 0.4);
+    --ax-dark: #0A0A0F;
+    --ax-darker: #06060A;
+    --ax-card: rgba(15, 15, 25, 0.7);
+    --ax-border: rgba(255, 69, 0, 0.2);
+    --ax-border-glow: rgba(255, 69, 0, 0.5);
+  }
+
+  body {
+    @apply text-ax-text antialiased;
+    background: var(--ax-dark);
+    font-family: 'Rajdhani', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-gaming {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .ax-card {
+    @apply relative rounded-2xl overflow-hidden;
+    background: rgba(15, 15, 25, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 69, 0, 0.15);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ax-card:hover {
+    border-color: rgba(255, 69, 0, 0.4);
+    box-shadow:
+      0 8px 40px rgba(255, 69, 0, 0.15),
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .ax-card-glow {
+    position: relative;
+  }
+
+  .ax-card-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 69, 0, 0.5), rgba(220, 38, 38, 0.3), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .ax-card-glow:hover::before {
+    opacity: 1;
+  }
+
+  .ax-btn {
+    @apply relative px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase overflow-hidden;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ax-btn-primary {
+    @apply ax-btn text-white;
+    background: linear-gradient(135deg, #FF4500, #DC2626);
+    box-shadow:
+      0 4px 20px rgba(255, 69, 0, 0.4),
+      0 0 40px rgba(255, 69, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .ax-btn-primary:hover {
+    box-shadow:
+      0 6px 30px rgba(255, 69, 0, 0.6),
+      0 0 60px rgba(255, 69, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .ax-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .ax-btn-outline {
+    @apply ax-btn;
+    background: transparent;
+    border: 1px solid rgba(255, 69, 0, 0.4);
+    color: #FF6B35;
+    box-shadow: inset 0 0 20px rgba(255, 69, 0, 0.05);
+  }
+
+  .ax-btn-outline:hover {
+    background: rgba(255, 69, 0, 0.1);
+    border-color: rgba(255, 69, 0, 0.7);
+    box-shadow:
+      inset 0 0 30px rgba(255, 69, 0, 0.1),
+      0 4px 20px rgba(255, 69, 0, 0.2);
+  }
+
+  .ax-input {
+    @apply w-full px-4 py-3.5 rounded-xl text-ax-text placeholder-ax-muted/50 focus:outline-none;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(255, 69, 0, 0.15);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .ax-input:focus {
+    border-color: rgba(255, 69, 0, 0.5);
+    box-shadow:
+      inset 0 2px 8px rgba(0, 0, 0, 0.3),
+      0 0 20px rgba(255, 69, 0, 0.1);
+  }
+
+  .neon-text {
+    text-shadow:
+      0 0 5px rgba(255, 69, 0, 0.5),
+      0 0 10px rgba(255, 69, 0, 0.3),
+      0 0 20px rgba(255, 69, 0, 0.2);
+  }
+
+  .neon-border {
+    position: relative;
+  }
+
+  .neon-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #FF4500, #DC2626, transparent 70%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #FF6B35, #FF4500, #DC2626);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .fire-glow {
+    animation: firePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes firePulse {
+    0%, 100% {
+      box-shadow:
+        0 4px 20px rgba(255, 69, 0, 0.4),
+        0 0 40px rgba(255, 69, 0, 0.1);
+    }
+    50% {
+      box-shadow:
+        0 6px 30px rgba(255, 69, 0, 0.6),
+        0 0 60px rgba(255, 69, 0, 0.2),
+        0 0 100px rgba(220, 38, 38, 0.1);
+    }
+  }
+
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .page-enter {
+    animation: pageEnter 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .glow-icon {
+    filter: drop-shadow(0 0 8px rgba(255, 69, 0, 0.5));
+  }
+
+  .status-live {
+    animation: livePulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 69, 0, 0.3);
+  border-radius: 4px;
+}
